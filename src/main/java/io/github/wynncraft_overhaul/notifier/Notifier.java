@@ -46,7 +46,7 @@ public class Notifier implements ModInitializer {
 			String source = local_manifest.get("source").getAsString();
 			String[] source_split = source.split("/");
 			LOCAL_VERSION = local_manifest.get("modpack_version").getAsString();
-			JsonObject upstream_manifest = gson.fromJson(HttpClient.newHttpClient().send(HttpRequest.newBuilder(new URI("https://raw.githubusercontent.com/" + source + "/manifest.json")).GET().build(), HttpResponse.BodyHandlers.ofString()).body(), JsonObject.class);
+			JsonObject upstream_manifest = gson.fromJson(HttpClient.newHttpClient().send(HttpRequest.newBuilder(new URI("https://raw.githubusercontent.com/" + source + "/universal.json")).GET().build(), HttpResponse.BodyHandlers.ofString()).body(), JsonObject.class);
 			if (!upstream_manifest.has("modpack_version")) {
 				LOGGER.error("Invalid upstream manifest!");
 				return;
